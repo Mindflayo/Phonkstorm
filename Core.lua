@@ -1,20 +1,55 @@
 local addon = Phonkstorm
 
 local frame = CreateFrame("Frame")
-local buffName
-local spellName
+local spellIds = {}
+local spellNames = {}
+local buffNames = {}
 local pollElapsed = 0
 local POLL_INTERVAL = 0.25
 local INITIAL_GRACE_SECONDS = 2.5
 local BUFF_GONE_DEBOUNCE_SECONDS = 0.4
 
 local function configured()
-	return addon.SPELL_ID > 0 and addon.BUFF_ID > 0 and #addon.SOUNDS > 0
+	if #addon.SOUNDS == 0 then
+		return false
+	end
+	local hasSpell, hasBuff = false, false
+	for _, id in ipairs(addon.SPELL_ID) do
+		if id and id > 0 then
+			hasSpell = true
+			break
+		end
+	end
+	for _, id in ipairs(addon.BUFF_ID) do
+		if id and id > 0 then
+			hasBuff = true
+			break
+		end
+	end
+	return hasSpell and hasBuff
 end
 
 local function cacheNames()
-	spellName = GetSpellInfo(addon.SPELL_ID)
-	buffName = GetSpellInfo(addon.BUFF_ID)
+	spellIds = {}
+	spellNames = {}
+	buffNames = {}
+	for _, id in ipairs(addon.SPELL_ID) do
+		if id and id > 0 then
+			spellIds[id] = true
+			local name = GetSpellInfo(id)
+			if name then
+				spellNames[name] = true
+			end
+		end
+	end
+	for _, id in ipairs(addon.BUFF_ID) do
+		if id and id > 0 then
+			local name = GetSpellInfo(id)
+			if name then
+				buffNames[name] = true
+			end
+		end
+	end
 end
 
 local function castMatches(unit, castName, castLineId, castSpellId)
@@ -22,22 +57,19 @@ local function castMatches(unit, castName, castLineId, castSpellId)
 		return false
 	end
 	local id = castSpellId or castLineId
-	if id and id == addon.SPELL_ID then
+	if id and spellIds[id] then
 		return true
 	end
-	return castName and spellName and castName == spellName
+	return castName and spellNames[castName]
 end
 
 function addon:hasBuff()
-	if not buffName then
-		return false
-	end
 	for i = 1, 40 do
 		local name = UnitBuff("player", i)
 		if not name then
 			return false
 		end
-		if name == buffName then
+		if buffNames[name] then
 			return true
 		end
 	end

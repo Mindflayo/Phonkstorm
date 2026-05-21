@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: Phonkstorm
+## Notes: Plays a random track when you cast a spell; stops when a buff falls off.
+## Version: 1.0.0
+## Author: Mindflayo
+
+Config.lua
+Core.lua

@@ -1,6 +1,6 @@
 # Phonkstorm
 
-Аддон для **WoW 3.3.5a** (Wrath of the Lich King).
+Аддон для **WoW 3.3.5a** (Wrath of the Lich King), который крутит лютый фонк, когда ты жмешь блейдшторм.
 
 ## Скачать с GitHub
 

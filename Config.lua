@@ -10,9 +10,7 @@ Phonkstorm.BUFF_ID = {
 
 -- Put .ogg files in Interface\AddOns\Phonkstorm\Sounds\ and list each filename here.
 Phonkstorm.SOUNDS = {
-	"10854001.ogg",
-	"10853998.ogg",
-	"10853995.ogg",
+	"shaman.ogg",
 }
 
 Phonkstorm.SOUND_FOLDER = "Interface\\AddOns\\Phonkstorm\\Sounds\\"
